@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>IPL Analytics Home</title>
+  </head>
+  <body>
+    <h1>IPL Analytics</h1>
+
+    <h2>Charts</h2>
+    <ul>
+      <li><a href="{% url 'matches_per_year_chart' %}">Matches per year (chart)</a></li>
+      <li><a href="{% url 'wins_per_team_per_year_chart' %}">Wins per team per year (chart)</a></li>
+      <li><a href="{% url 'extras_per_team_2016_chart' %}">Extra runs per team 2016 (chart)</a></li>
+      <li><a href="{% url 'top_economical_bowlers_2015_chart' %}">Top economical bowlers 2015 (chart)</a></li>
+    </ul>
+
+    <h2>Raw JSON APIs</h2>
+    <ul>
+      <li><a href="{% url 'matches_per_year' %}">Matches per year JSON</a></li>
+      <li><a href="{% url 'wins_per_team_per_year' %}">Wins per team per year JSON</a></li>
+      <li><a href="{% url 'extras_per_team_2016' %}">Extra runs per team 2016 JSON</a></li>
+      <li><a href="{% url 'top_economical_bowlers_2015' %}">Top economical bowlers 2015 JSON</a></li>
+    </ul>
+  </body>
+</html>

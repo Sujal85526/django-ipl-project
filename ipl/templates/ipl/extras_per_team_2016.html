@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Extra Runs per Team (2016)</title>
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+  </head>
+  <body>
+    <h1>Extra Runs Conceded per Team in 2016</h1>
+
+    <div id="extras-2016-container"
+         data-url="{% url 'extras_per_team_2016' %}"
+         style="width: 900px; height: 500px;">
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const container = document.getElementById("extras-2016-container");
+        const url = container.getAttribute("data-url");
+
+        fetch(url)
+          .then(res => res.json())
+          .then(data => {
+            const teams = Object.keys(data).sort();
+            const extras = teams.map(team => data[team]);
+
+            Highcharts.chart("extras-2016-container", {
+              chart: { type: "column" },
+              title: { text: "Extra Runs Conceded per Team in 2016" },
+              xAxis: { categories: teams, title: { text: "Team" }, labels: { rotation: -45 } },
+              yAxis: { min: 0, title: { text: "Extra Runs" } },
+              series: [{ name: "Extra Runs", data: extras }]
+            });
+          });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>IPL Matches Per Year</title>
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+  </head>
+  <body>
+    <h1>IPL Matches Per Year</h1>
+
+    <div id="matches-per-year-container"
+         data-url="{% url 'matches_per_year' %}"
+         style="width: 800px; height: 400px;">
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const container = document.getElementById("matches-per-year-container");
+        const url = container.getAttribute("data-url");
+
+        fetch(url)
+          .then(response => response.json())
+          .then(data => {
+            const seasons = Object.keys(data).sort((a, b) => a - b);
+            const matches = seasons.map(season => data[season]);
+
+            Highcharts.chart("matches-per-year-container", {
+              chart: { type: "column" },
+              title: { text: "Number of Matches Per Year (IPL)" },
+              xAxis: {
+                categories: seasons,
+                title: { text: "Season" }
+              },
+              yAxis: {
+                min: 0,
+                title: { text: "Matches" }
+              },
+              series: [{
+                name: "Matches",
+                data: matches
+              }]
+            });
+          });
+      });
+    </script>
+  </body>
+</html>

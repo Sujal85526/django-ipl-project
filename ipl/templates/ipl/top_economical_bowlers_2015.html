@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Top Economical Bowlers (2015)</title>
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+  </head>
+  <body>
+    <h1>Top 10 Economical Bowlers in 2015</h1>
+
+    <div id="economy-2015-container"
+         data-url="{% url 'top_economical_bowlers_2015' %}"
+         style="width: 900px; height: 500px;">
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const container = document.getElementById("economy-2015-container");
+        const url = container.getAttribute("data-url");
+
+        fetch(url)
+          .then(res => res.json())
+          .then(data => {
+            const bowlers = data.map(row => row.bowler);
+            const economies = data.map(row => row.economy);
+
+            Highcharts.chart("economy-2015-container", {
+              chart: { type: "bar" },
+              title: { text: "Top 10 Economical Bowlers (2015)" },
+              xAxis: { categories: bowlers, title: { text: "Bowler" } },
+              yAxis: { min: 0, title: { text: "Economy Rate" } },
+              series: [{
+                name: "Economy",
+                data: economies
+              }]
+            });
+          });
+      });
+    </script>
+  </body>
+</html>
